@@ -69,7 +69,7 @@ action.addEventListener("click",()=>{
     draft.focus({preventScroll:true});
     draft.setSelectionRange(draft.value.length,draft.value.length);
     hint.textContent="现在可以改了，不会发送";
-    action.textContent=mode===0?"恢复中文":"重新体验";
+    action.textContent=mode===0?"恢复原文":"重新体验";
   }
 });
 const download=$("#download"),film=$("#film"),video=$("#film video");

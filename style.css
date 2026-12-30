@@ -2,7 +2,7 @@
 :root{--ink:#111b29;--sub:#505e70;--muted:#667487;--line:#dce4ea;--teal:#007d77;--width:1160px;--bg:#f9fbfc;color-scheme:light;scroll-behavior:smooth;scroll-padding-top:18px}
 body{background:white;color:var(--ink);margin:0;font:1rem/1.68 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
 button,a,textarea{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
-button{background:none;padding:0;border:0;cursor:pointer}
+button{-webkit-appearance:none;appearance:none;background:none;padding:0;border:0;cursor:pointer}
 button,a{touch-action:manipulation}
 a{text-decoration:none}
 button:focus-visible,a:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid #1386ba;outline-offset:4px}
