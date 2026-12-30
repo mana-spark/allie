@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f8fcff">
+  <title>Allie · Mac 版 Teams 英文沟通助手</title>
+  <meta name="description" content="直接在 Mac 版 Teams 里写中文，切换四种英文语气。Allie 也能根据当前聊天起草回复，改好后由你发送。">
+  <meta property="og:title" content="Allie · 中文起草，英文也像你。">
+  <meta property="og:description" content="为 Mac 版 Teams 设计的英文沟通助手。试试同一句话的四种语气，下载 Allie 测试版。">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://mana-spark.github.io/allie/media/preview.jpg">
+  <meta property="og:url" content="https://mana-spark.github.io/allie/">
+  <link rel="canonical" href="https://mana-spark.github.io/allie/">
+  <link rel="icon" href="media/allie.png">
+  <link rel="apple-touch-icon" href="media/allie.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="allie.js" defer></script>
+</head>
+<body id="top">
+<svg xmlns="http://www.w3.org/2000/svg" class="library" aria-hidden="true">
+  <symbol id="apple" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M17.12 1.25c.1 1.26-.45 2.52-1.25 3.43-.84 1-2.24 1.74-3.55 1.61-.13-1.24.46-2.59 1.25-3.46.88-.96 2.34-1.65 3.55-1.58ZM20.85 8.47c-.24.15-2.59 1.49-2.55 4.2.04 3.22 2.81 4.28 2.95 4.34-.03.08-.45 1.56-1.49 3.09-.92 1.34-1.9 2.68-3.39 2.71-1.48.03-1.96-.88-3.64-.88-1.7 0-2.23.86-3.61.91-1.48.06-2.61-1.45-3.55-2.79C3.66 17.31 2.2 12.36 4.16 9.01c.96-1.66 2.69-2.71 4.57-2.74 1.44-.03 2.8.96 3.67.96.88 0 2.52-1.19 4.24-1.01 1.12.05 2.9.46 4.21 2.25Z"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.6"/><path d="M10 7.9 16.5 12 10 16.1Z" stroke-width="1" fill="currentColor"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="12.5" height="12.5" rx="3.2"/><path d="M15.75 5.5A3 3 0 0 0 12.8 3H6a3 3 0 0 0-3 3v6.8a3 3 0 0 0 2.5 2.95"/></symbol>
+  <symbol id="link" viewBox="0 0 24 24"><path d="m9 15 6-6m-6.75 1.25-2.6 2.6a4.3 4.3 0 1 0 6.1 6.1l2.6-2.6m1.4-2.6 2.6-2.6a4.3 4.3 0 1 0-6.1-6.1l-2.6 2.6"/></symbol>
+  <symbol id="tick" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5L20 6.8"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+  <symbol id="spark" viewBox="0 0 48 48"><path fill="currentColor" stroke="none" d="M23 2Q24-1 25 2C28 16 30 20 46 23Q49 24 46 25C30 28 28 31 25 46Q24 49 23 46C20 31 17 28 2 25Q-1 24 2 23C17 20 20 16 23 2"/></symbol>
+</svg>
+<a class="skip" href="#main">跳到产品介绍</a>
+<div class="first">
+  <header class="container">
+    <a class="brand" href="#top" aria-label="Allie 首页"><img alt="" src="media/natural.svg" width="42" height="42">Allie</a>
+    <nav aria-label="网站导航"><a href="#experience">功能体验</a><a href="#start">安装指南</a><a href="#faq">常见问题</a></nav>
+    <button class="btn nav-download" data-download>下载 Allie</button>
+  </header>
+  <main id="main" class="hero container">
+    <div class="pitch">
+      <div class="eyebrow"><svg class="chat-mark" viewBox="0 0 28 28" aria-hidden="true"><path d="M8 5h12a5 5 0 0 1 5 5v6a5 5 0 0 1-5 5h-5l-6 4v-4H8a5 5 0 0 1-5-5v-6a5 5 0 0 1 5-5Z"/><path d="M9 13h.1m4.9 0h.1m4.9 0h.1" stroke-width="3"/></svg>Mac 版 Teams 沟通助手</div>
+      <h1>中文起草，<br>英文也<span>像你</span>。</h1>
+      <p class="intro">在 Teams 里写下中文，按一下快捷键，就能换成自然的英文。也可以让 Allie 参考当前对话拟好回复，改好再发。</p>
+      <div class="hero-actions">
+        <button class="btn primary" data-download><svg class="icon" aria-hidden="true"><use href="#apple"/></svg>下载 Mac 版</button>
+        <button class="btn secondary" id="play-demo"><svg class="icon" aria-hidden="true"><use href="#play"/></svg>看 15 秒演示</button>
+      </div>
+      <p class="meta">v1.3.0 测试版<span>·</span>macOS 13+<span>·</span>需自备 OpenAI API Key</p>
+    </div>
+    <section class="stage" aria-label="切换语气，比较四种英文表达" data-tone="0">
+      <div class="aurora"></div>
+      <div class="art">
+        <div class="orb-halo"></div>
+        <div class="orb" aria-hidden="true">
+          <img class="chosen" src="media/natural.svg" alt=""><img src="media/direct.svg" alt=""><img src="media/gentle.svg" alt=""><img src="media/formal.svg" alt="">
+        </div>
+        <svg class="glint s1" aria-hidden="true"><use href="#spark"/></svg><svg class="glint s2" aria-hidden="true"><use href="#spark"/></svg><svg class="glint s3" aria-hidden="true"><use href="#spark"/></svg>
+      </div>
+      <div class="question">今天下班前能确认周五能不能上线吗？</div>
+      <div class="glass reply">
+        <div class="words" id="english" aria-live="polite" lang="en">Can you let me know by the end of today if we’re on track to launch on Friday?</div>
+        <div class="reply-actions">
+          <div class="tones" aria-label="英文语气" role="group">
+            <button aria-pressed="true">自然</button><button aria-pressed="false">直接</button><button aria-pressed="false">委婉</button><button aria-pressed="false">正式</button>
+          </div>
+          <button class="copy" id="copy" aria-label="复制英文示例" title="复制英文示例"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg></button>
+        </div>
+      </div>
+      <p class="hint">切换语气，试试同一句话的四种说法</p>
+    </section>
+  </main>
+</div>
+<section class="section experience container" id="experience">
+  <div class="section-head">
+    <h2>翻译和回复，都不用离开 Teams。</h2>
+    <p>写好了就翻译，只有大致想法就试试智能回复。</p>
+  </div>
+  <div class="flow">
+    <div>
+      <div class="modes" role="group" aria-label="选择功能">
+        <button class="mode" aria-pressed="true" aria-controls="chat">
+          <span class="mode-top"><strong>翻译草稿</strong><span class="keys" aria-label="Control Shift E"><kbd>⌃</kbd><kbd>⇧</kbd><kbd>E</kbd></span></span>
+          <span>把写好的中文直接换成英文。可以继续修改，也能一键恢复中文。</span>
+        </button>
+        <button class="mode" aria-pressed="false" aria-controls="chat">
+          <span class="mode-top"><strong>智能回复</strong><span class="keys" aria-label="Control Shift R"><kbd>⌃</kbd><kbd>⇧</kbd><kbd>R</kbd></span></span>
+          <span>参考当前聊天和你的想法生成英文。先看预览，确认后再填入。</span>
+        </button>
+      </div>
+      <p class="key-note">可以在 Allie 设置中自定义快捷键。</p>
+    </div>
+    <div class="stage-two">
+      <div class="chat" id="chat">
+        <div class="profile"><span class="person" aria-hidden="true">JW</span>Jamie Wren<small>模拟对话</small></div>
+        <p id="incoming" lang="en">Could we add a dashboard to this release?</p>
+        <div class="suggestion" hidden>
+          <img src="media/natural.svg" alt="" width="34" height="34">
+          <span lang="en">We’re still testing, so Friday may be a bit tight. I’ll update you tomorrow morning.</span>
+        </div>
+        <label class="visually-hidden" for="draft">演示草稿，填入英文后可编辑</label>
+        <textarea id="draft" rows="3" readonly autocomplete="off" spellcheck="false" maxlength="600">这版加不了，我们可以下个版本再评估。</textarea>
+        <div class="chat-controls">
+          <span id="edit-hint" role="status">点一下，试试原地翻译</span>
+          <button class="btn" id="try-action">翻译草稿</button>
+        </div>
+      </div>
+      <p class="note">网页使用预写示例，不会读取 Teams 或发送消息。</p>
+    </div>
+  </div>
+</section>
+<section class="section setup" id="start">
+  <div class="container">
+    <div class="section-head"><h2>在 Mac 上开始使用</h2><p>支持 Apple 芯片和 Intel 芯片的 Mac，需安装 macOS 13 或更高版本。</p></div>
+    <div class="install">
+      <div class="product">
+        <img src="media/allie.png" alt="薄荷色弯眼的 Allie 应用图标" width="145" height="145" loading="lazy">
+        <div><h3>Allie for Mac</h3><p>v1.3.0 测试版 · ZIP · 3.8 MB</p></div>
+        <button class="btn primary" data-download><svg class="icon" aria-hidden="true"><use href="#apple"/></svg>下载 Mac 版</button>
+      </div>
+      <ol class="instructions">
+        <li><h3>安装 Allie</h3><p>将下载的 ZIP 文件解压，把 Allie 拖入「应用程序」。测试版还未通过 Apple 公证，macOS 可能阻止打开。在公司电脑上使用前，请先确认 IT 政策允许。</p></li>
+        <li><h3>设置自己的 API Key</h3><p>点击菜单栏里的薄荷色笑脸，打开「Allie 设置」。在 Mac 应用内粘贴并保存自己的 <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener noreferrer">OpenAI API Key</a>，API 用量由你的账户结算。</p></li>
+        <li><h3>允许读写 Teams 草稿</h3><p>在「系统设置」的「隐私与安全性」里打开「辅助功能」，为 Allie 开启权限。回到 Teams 自聊，输入一句中文，按 Control + Shift + E 试试。</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+<section class="section faq container" id="faq">
+  <h2>常见问题</h2>
+  <div class="faqs">
+    <details><summary>Allie 会代替我发送消息吗？</summary><p>不会。翻译会直接替换输入框内的草稿，智能回复需要先点「填入输入框」。英文都能继续编辑，发送由你决定。</p></details>
+    <details><summary>哪些内容会发给 OpenAI？</summary><p>翻译只提交当前草稿。智能回复还会提交当前聊天已加载的文字消息和发言人，首次使用会征求同意。Allie 不打开附件，也不在本地保存聊天记录。涉及工作信息时，请确认公司允许向外部 AI 服务提交这些内容。</p></details>
+    <details><summary>为什么要开启辅助功能？</summary><p>Allie 需要这项权限来识别 Teams 输入框、读取草稿、参考聊天并回填英文。这是系统级权限，可在「系统设置」中随时关闭。<a href="https://support.apple.com/zh-cn/guide/mac-help/mh43185/mac" target="_blank" rel="noopener noreferrer">查看 Apple 的权限说明</a></p></details>
+    <details><summary>我需要单独准备 API Key 吗？</summary><p>要。Mac 应用需要你自己的 OpenAI API Key 和可用的 API 额度。密钥保存在这台 Mac 的钥匙串里。请不要把密钥发给他人，也不需要在这个网页里填写。<a href="https://help.openai.com/en/articles/4936850-where-do-i-find-my-openai-api-key" target="_blank" rel="noopener noreferrer">了解如何获取密钥</a></p></details>
+    <details><summary>为什么 Mac 提示无法验证开发者？</summary><p>1.3.0 是临时签名的测试版，还没有 Developer ID 签名和 Apple 公证。如果系统阻止打开，请先停止安装，确认下载来源和单位要求。<a href="https://support.apple.com/zh-cn/102445" target="_blank" rel="noopener noreferrer">了解 Mac 应用安全提示</a></p></details>
+    <details><summary>可以在 iPhone、Windows 或网页版 Teams 上用吗？</summary><p>目前仅支持 Mac 上的 Teams 桌面应用。其他设备也可以看视频、在这个页面体验示例，或把网页链接复制到 Mac 上打开。</p></details>
+  </div>
+</section>
+<footer class="container"><a class="brand" href="#top"><img alt="" src="media/natural.svg" width="32" height="32">Allie</a><span>独立开发的 Mac 应用，与 Microsoft 无隶属关系。</span><button class="share" data-share><svg class="icon" aria-hidden="true"><use href="#link"/></svg>复制分享链接</button></footer>
+<dialog id="download" aria-labelledby="download-title">
+  <button class="dismiss" data-close aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+  <img class="app-icon" alt="" src="media/allie.png" width="84" height="84">
+  <h2 id="download-title">下载 Allie Mac 测试版</h2>
+  <p class="tag">v1.3.0 · macOS 13+ · Apple 芯片和 Intel 芯片</p>
+  <div class="requirements">
+    <p><b>安装前请注意</b>　当前测试版尚未通过 Apple 公证，系统可能阻止打开。请先确认设备和公司政策允许安装。</p>
+    <p>使用时需开启辅助功能并提供自己的 OpenAI API Key。翻译会将草稿发给 OpenAI，智能回复还会提交当前聊天中已加载的文字和发言人。</p>
+  </div>
+  <a id="get-app" class="btn primary" href="releases/Allie-1.3.0-Mac.zip" download="Allie-1.3.0-Mac.zip">下载 ZIP 文件 · 3.8 MB</a>
+  <div class="extra"><a href="#start" id="go-setup">查看安装指南</a><button class="share" data-share><svg class="icon" aria-hidden="true"><use href="#link"/></svg>复制分享链接</button></div>
+  <p role="status" class="notice" hidden></p>
+</dialog>
+<dialog id="film" aria-label="Allie 十五秒模拟演示">
+  <button class="dismiss" data-close aria-label="关闭演示"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+  <video playsinline controls preload="none" aria-label="模拟在 Teams 里切换语气和编辑英文" src="media/allie.mp4"></video>
+</dialog>
+<div class="toast" role="status" hidden></div>
+</body>
+</html>
