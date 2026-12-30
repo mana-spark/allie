@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6fbfd">
+  <title>Allie 1.4.0 更新日志 · Mac 全局快捷键与自定义语气</title>
+  <meta name="description" content="现在可以在 Mac 的邮件、聊天和网页里翻译选中文字、起草回复。新增快速输入和 6 种语气，可自定义和排序。">
+  <meta property="og:title" content="Allie 1.4.0 · 在邮件、聊天和网页里写英文">
+  <meta property="og:description" content="⌃⇧E 原地翻译，⌃⇧R 智能回复。10 种内置语气，支持自定义。查看更新日志，下载 Mac 测试版。">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Allie">
+  <meta property="og:image" content="https://mana-spark.github.io/allie/media/allie-1.4.0.jpg">
+  <meta property="og:url" content="https://mana-spark.github.io/allie/v1.4.0/">
+  <link rel="canonical" href="https://mana-spark.github.io/allie/v1.4.0/">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Allie 1.4.0 Mac 测试版，支持全局翻译和智能回复">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../media/allie.png">
+  <style>
+    *{box-sizing:border-box}
+    :root{color-scheme:light;--ink:#111d2e;--muted:#4e6174;--teal:#00746e;--line:#dce6ed}
+    body{margin:0;color:var(--ink);font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased;background:linear-gradient(#f6fbfe,white 610px) no-repeat}
+    a{color:var(--teal);text-decoration:none}
+    a:hover{text-decoration:underline;text-underline-offset:4px}
+    button{appearance:none;-webkit-appearance:none;background:none;border:0;cursor:pointer;font:inherit;padding:0;color:inherit}
+    :focus-visible{outline:3px solid #0b87b5;outline-offset:4px}
+    img,svg{display:block}
+    h1,h2,p{margin:0}
+    header,footer,.brand,.buttons,.btn,.headline,.label,.keys,.item-title,.actions{display:flex;align-items:center}
+    header,footer{justify-content:space-between;max-width:1080px;width:90%;margin:auto}
+    header{padding:26px 0}
+    .brand{font:750 27px/1 ui-rounded,-apple-system,sans-serif;letter-spacing:-.045em;gap:8px;color:var(--ink)}
+    .brand:hover,.btn:hover{text-decoration:none}
+    .brand img{width:39px;height:39px;filter:drop-shadow(0 3px 6px #159e9c22)}
+    .btn{min-height:43px;justify-content:center;gap:8px;padding:0 18px;border:1px solid #d8e3eb;border-radius:30px;background:#ffffffd6;box-shadow:0 3px 12px #26425c08;color:var(--ink);font-weight:550;font-size:14px;white-space:nowrap}
+    .btn:hover{border-color:#98c9d1}
+    .btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8}
+    main{width:min(90%,812px);margin:12px auto 42px}
+    .hero{position:relative;isolation:isolate;padding:25px 0 36px}
+    .hero:before{position:absolute;content:"";inset:-50px -4% -26px 42%;-webkit-mask-image:radial-gradient(ellipse,black 38%,transparent 73%);mask-image:radial-gradient(ellipse,black 38%,transparent 73%);background:radial-gradient(ellipse at 45% 56%,#85ffd94d,transparent 58%),radial-gradient(ellipse at 62% 44%,#80bcff4f,transparent 61%);z-index:-1}
+    .label{gap:12px;font-size:14px;font-weight:600;color:var(--teal)}
+    time{font-weight:450;color:var(--muted)}
+    .headline{gap:14px;margin:9px 0 10px}
+    h1{font:770 clamp(42px,5.5vw,64px)/1.16 ui-rounded,-apple-system,sans-serif;letter-spacing:-.046em}
+    .badge{color:#146664;background:#e6f7f4;border:1px solid #cdede6;border-radius:20px;padding:3px 11px;font-size:13px;font-weight:550}
+    .lead{font-size:clamp(18px,2.2vw,23px);line-height:1.5;font-weight:570;letter-spacing:-.02em}
+    .friends{position:absolute;right:1%;top:13px;width:230px;height:160px;pointer-events:none;filter:drop-shadow(0 14px 14px #3064a018)}
+    .friends img{position:absolute;height:auto}
+    .friends img:nth-child(1){width:41%;left:0;top:21%;transform:rotate(-14deg)}
+    .friends img:nth-child(2){width:43%;right:0;top:8%;transform:rotate(16deg)}
+    .friends img:nth-child(3){width:54%;left:23%;top:25%;transform:rotate(4deg)}
+    .shortcuts{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .shortcuts section{padding:22px 24px;background:#ffffffd9;border:1px solid #dfebef;border-radius:23px;box-shadow:0 8px 28px #3f63800a}
+    h2{font-size:19px;font-weight:650;line-height:1.45}
+    .item-title{justify-content:space-between;gap:12px;margin-bottom:12px}
+    .keys{gap:4px}
+    kbd{font:600 15px/28px -apple-system,sans-serif;background:#f6f9fb;border-radius:8px;min-width:29px;text-align:center;color:#354d61;border:1px solid #dce6ec;box-shadow:0 1px #ccdae3}
+    section p,.feature p{font-size:15px;color:var(--muted);text-wrap:pretty}
+    .small{font-size:13px;color:#607183;line-height:1.7}
+    .keys-note{margin:13px 4px 6px}
+    .feature{display:grid;grid-template-columns:43px 1fr;align-items:start;gap:16px;padding:23px 4px}
+    .feature+.feature{border-top:1px solid var(--line)}
+    .feature h2{margin:3px 0 7px}
+    .feature img{width:43px;height:43px}
+    .download{margin-top:12px;padding:24px 26px;border:1px solid #dfebef;background:linear-gradient(110deg,#f0fcfa,#f3f7ff);border-radius:24px}
+    .buttons{justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:15px}
+    .primary{background:var(--ink);color:white;min-height:47px;font-size:15px;border:none;padding:0 22px}
+    .primary:hover{background:#24384c}
+    .download h2{margin-bottom:4px}
+    .download p+p{margin-top:9px}
+    .download a:not(.btn){text-decoration:underline;text-underline-offset:3px}
+    .actions{justify-content:center;gap:14px;margin-top:26px}
+    footer{padding:21px 0 29px;border-top:1px solid var(--line);font-size:14px;color:#627585}
+    #status:not(:empty){position:fixed;bottom:28px;left:50%;transform:translateX(-50%);text-align:center;background:var(--ink);color:#fff;box-shadow:0 10px 30px #2746602e;padding:10px 19px;max-width:90vw;width:max-content;border-radius:18px;font-size:14px;z-index:1}
+    #fallback{margin-top:12px;color:var(--muted);font-size:14px}
+    textarea{display:block;width:100%;min-height:120px;margin-top:6px;padding:12px;border:1px solid #c9dbe4;border-radius:13px;resize:vertical;font:inherit;color:var(--ink)}
+    @media(max-width:775px){
+      .friends{width:182px;height:142px;right:0}
+      .shortcuts section{padding:19px 17px}
+      main{margin-top:0}
+      .hero{padding-top:20px}
+    }
+    @media(min-width:631px) and (max-width:850px){.friends{width:150px;height:105px;right:1%;top:4px}}
+    @media(max-width:630px){
+      header{padding:19px 0}.brand{font-size:23px;gap:6px}.brand img{width:34px;height:34px}
+      .btn{min-height:40px;font-size:13px;gap:6px;padding:0 14px}
+      .hero{padding:16px 0 23px}.lead{text-wrap:balance}.label{font-size:13px}.headline{gap:10px}
+      .friends{width:74px;height:67px;top:35px;right:0}.friends img:first-child,.friends img:nth-child(2){display:none}
+      .friends img:nth-child(3){width:80%;left:18%;top:3%}
+      .shortcuts{grid-template-columns:1fr;gap:12px}.shortcuts section{padding:18px 20px}
+      h2{font-size:18px}.item-title{margin-bottom:8px}
+      .feature{gap:11px;grid-template-columns:34px 1fr;padding:20px 0}.feature h2{margin-top:2px}.feature img{width:34px;height:34px}
+      .download{padding:20px}
+      .primary{width:100%;font-size:15px;min-height:45px}
+      .actions{gap:8px;flex-wrap:wrap}
+      .keys-note{margin-left:0}
+      main{margin-bottom:29px}
+    }
+    @media(max-width:410px){.headline{gap:8px}.headline h1{font-size:39px}.badge{font-size:12px;padding:3px 9px}.friends{width:68px}}
+    @media(max-width:374px){.friends{display:none}.headline h1{font-size:37px}.actions .btn{padding:0 10px}.actions{gap:6px}}
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="../" aria-label="Allie 首页"><img src="../media/natural.svg" alt="">Allie</a>
+    <button class="btn" type="button" data-share="link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 14.5 14.5 9.5M10 6l2-2a5.7 5.7 0 0 1 8 8l-2 2M14 18l-2 2a5.7 5.7 0 0 1-8-8l2-2"/></svg>复制分享链接</button>
+  </header>
+  <main>
+    <div class="hero">
+      <div class="label">更新日志 <time datetime="2026-12-30">2026 年 12 月 30 日</time></div>
+      <div class="headline"><h1>Allie 1.4.0</h1><span class="badge">Mac 测试版</span></div>
+      <p class="lead">从 Teams 到邮件和网页，写好中文，原地换成英文。</p>
+      <div class="friends" aria-hidden="true"><img src="../media/gentle.svg" alt=""><img src="../media/formal.svg" alt=""><img src="../media/natural.svg" alt=""></div>
+    </div>
+    <div class="shortcuts">
+      <section>
+        <div class="item-title"><h2>全局翻译</h2><span class="keys" aria-label="Control Shift E"><kbd>⌃</kbd><kbd>⇧</kbd><kbd>E</kbd></span></div>
+        <p>选中一句，只翻译这一句。没有选中文字时，翻译光标所在的段落。可以继续编辑，也能一键恢复原文。Teams 桌面版仍翻译整段聊天草稿。</p>
+      </section>
+      <section>
+        <div class="item-title"><h2>智能回复</h2><span class="keys" aria-label="Control Shift R"><kbd>⌃</kbd><kbd>⇧</kbd><kbd>R</kbd></span></div>
+        <p>在其他应用里选中对方的消息，或写下想回复的要点。先看英文预览，再决定填入或复制。消息始终由你发送。</p>
+      </section>
+    </div>
+    <p class="small keys-note">⌃ 是 Control，⇧ 是 Shift。升级后统一使用这两组快捷键，旧版的 Teams 快捷键不再生效，可在「Allie 设置」中改键。</p>
+    <section class="feature">
+      <img src="../media/direct.svg" alt="">
+      <div><h2>10 种内置语气，常用的排在前面</h2>
+        <p>保留自然、直接、委婉、正式，新增精简、亲切、协作、坚定、轻松、鼓励。在「语气与外观 → 管理语气」里选 1 到 4 个常用语气，排在第一位的就是默认语气。</p></div>
+    </section>
+    <section class="feature">
+      <img src="../media/gentle.svg" alt="">
+      <div><h2>用自己的话定义语气</h2>
+        <p>例如，新建一个「项目跟进」，描述写成「先说进展，再请对方确认时间。语气友好，尽量用短句。」四个位置都满了，也可以先保存，以后再换上。</p></div>
+    </section>
+    <section class="feature">
+      <img src="../media/formal.svg" alt="">
+      <div><h2>只读页面也能用「快速输入」</h2>
+        <p>遇到不能原地修改的输入框，从菜单栏打开「快速输入」。粘贴原文，改好英文，再复制回去。这个方式无需辅助功能权限。</p></div>
+    </section>
+    <section id="download" class="download">
+      <div class="buttons">
+        <div><h2>Allie 1.4.0 for Mac</h2><p class="small">macOS 13+ · Apple 芯片和 Intel · ZIP 4.1 MB</p></div>
+        <a class="btn primary" href="../releases/Allie-1.4.0-Mac.zip" download="Allie-1.4.0-Mac.zip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>下载 Mac 测试版</a>
+      </div>
+      <p><strong>升级前先退出旧版。</strong>原地编辑需要辅助功能权限，macOS 可能要求重新授权。测试版尚无 Developer ID 签名和 Apple 公证，系统可能阻止打开。公司设备请先确认 IT 政策。<a href="../#start">查看安装指南</a></p>
+      <p class="small">需自备 OpenAI API Key，费用由你的 API 账户结算。生成时会将相关文字和本次选用的自定义语气描述发给 OpenAI。只有 Teams 桌面版智能回复会在授权后提交当前聊天中已加载的文字消息和发言人。</p>
+    </section>
+    <div class="actions">
+      <button class="btn" type="button" data-share="link">复制分享链接</button>
+      <button class="btn" type="button" data-share="message">复制群聊文案</button>
+    </div>
+    <div id="fallback" hidden><label for="share-text">请手动复制下方内容</label><textarea readonly id="share-text"></textarea></div>
+  </main>
+  <footer><a href="../">← 返回 Allie 官网</a><span>Allie for Mac</span></footer>
+  <div role="status" id="status" aria-live="polite"></div>
+  <script>
+    const permalink = document.querySelector('link[rel=canonical]')?.href || "https://mana-spark.github.io/allie/v1.4.0/";
+    const message = "Allie 1.4.0 Mac 测试版更新啦！现在写邮件、回消息、填网页表单也能用。\n\n⌃⇧E　把选中的中文或光标所在段落换成英文\n⌃⇧R　选中对方的消息，先看英文回复，再决定怎么改\n\n这次还加了 6 种语气。可以自定义，选最多 4 个常用语气，排在第一位的就是默认语气。\n\n需要 macOS 13+ 和自己的 OpenAI API Key。测试版尚未通过 Apple 公证，公司设备请先确认 IT 政策。\n\n更新日志和下载 → " + permalink;
+    const statusBox = document.getElementById('status');
+    const fallback = document.getElementById('fallback');
+    let timeout;
+    document.querySelectorAll('[data-share]').forEach(button => {
+      button.addEventListener('click', async () => {
+        const full = button.dataset.share === 'message';
+        const text = full ? message : permalink;
+        clearTimeout(timeout);
+        statusBox.textContent = '';
+        fallback.hidden = true;
+        try {
+          await navigator.clipboard.writeText(text);
+          statusBox.textContent = full ? '群聊文案和链接已复制' : '分享链接已复制';
+          timeout = setTimeout(() => { statusBox.textContent = ''; }, 2400);
+        } catch {
+          const field = document.getElementById('share-text');
+          field.value = text;
+          fallback.hidden = false;
+          field.focus();
+          field.select();
+          field.setSelectionRange(0, text.length);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
